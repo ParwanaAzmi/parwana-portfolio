@@ -107,18 +107,14 @@ body {
 .brand-mark {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 12px;
-  background: var(--surface);
-  border: 1.5px solid var(--ink);
-  box-shadow: 2px 2px 0 var(--ink);
-}
-
-.brand-elephant svg {
-  width: 28px;
-  height: 28px;
-  display: block;
+  height: 34px;
+  padding-inline: 0.6rem;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--lime);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
 }
 
 .accent-dot {
