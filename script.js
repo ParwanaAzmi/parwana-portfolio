@@ -187,6 +187,80 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+// Email Unlock Mini-Game (Catch 3 data packets)
+const gameArena = document.getElementById("game-arena");
+const dataPacket = document.getElementById("data-packet");
+const gameScore = document.getElementById("game-score");
+const gameStatus = document.getElementById("game-status");
+const gameUnlocked = document.getElementById("game-unlocked");
+const gameParticles = document.getElementById("game-particles");
+const gameReset = document.getElementById("game-reset");
+
+const TARGET_CATCHES = 3;
+let catches = 0;
+
+function movePacket() {
+  if (!gameArena || !dataPacket) return;
+  const pad = 42;
+  const maxX = Math.max(pad, gameArena.clientWidth - pad);
+  const maxY = Math.max(pad, gameArena.clientHeight - pad);
+  const nextX = Math.floor(pad + Math.random() * (maxX - pad));
+  const nextY = Math.floor(pad + Math.random() * (maxY - pad));
+  dataPacket.style.left = `${nextX}px`;
+  dataPacket.style.top = `${nextY}px`;
+}
+
+function spawnBurst(x, y) {
+  if (!gameParticles) return;
+  const colors = ["#d9f99d", "#ff5a36", "#60a5fa", "#ffffff"];
+  for (let i = 0; i < 10; i++) {
+    const dot = document.createElement("span");
+    dot.className = "packet-burst";
+    const angle = (Math.PI * 2 * i) / 10;
+    const dist = 28 + Math.random() * 28;
+    dot.style.left = `${x}px`;
+    dot.style.top = `${y}px`;
+    dot.style.background = colors[i % colors.length];
+    dot.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+    dot.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+    gameParticles.appendChild(dot);
+    setTimeout(() => dot.remove(), 580);
+  }
+}
+
+if (dataPacket && gameArena && gameScore && gameStatus && gameUnlocked) {
+  dataPacket.addEventListener("click", () => {
+    const rect = dataPacket.getBoundingClientRect();
+    const arenaRect = gameArena.getBoundingClientRect();
+    spawnBurst(rect.left - arenaRect.left + rect.width / 2, rect.top - arenaRect.top + rect.height / 2);
+
+    catches += 1;
+    gameScore.textContent = `${catches} / ${TARGET_CATCHES}`;
+
+    if (catches >= TARGET_CATCHES) {
+      gameStatus.textContent = "Email unlocked!";
+      gameArena.classList.add("done");
+      gameUnlocked.hidden = false;
+    } else {
+      const remaining = TARGET_CATCHES - catches;
+      gameStatus.textContent = `Nice! ${remaining} more to go...`;
+      movePacket();
+    }
+  });
+}
+
+if (gameReset && gameArena && gameScore && gameStatus && gameUnlocked && dataPacket) {
+  gameReset.addEventListener("click", () => {
+    catches = 0;
+    gameScore.textContent = `0 / ${TARGET_CATCHES}`;
+    gameStatus.textContent = "Catch 3 data packets to unlock my email";
+    gameUnlocked.hidden = true;
+    gameArena.classList.remove("done");
+    dataPacket.style.left = "50%";
+    dataPacket.style.top = "50%";
+  });
+}
+
 // Scroll Reveal Observer
 const revealEls = document.querySelectorAll(".reveal");
 if ("IntersectionObserver" in window) {

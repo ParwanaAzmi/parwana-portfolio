@@ -1192,6 +1192,142 @@ body {
   border-bottom-color: var(--lime);
 }
 
+/* Email Unlock Mini-Game */
+.email-game {
+  width: min(520px, 100%);
+  margin: 2rem auto 0;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  border-radius: 20px;
+  padding: 1.2rem;
+}
+
+.game-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.game-label {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.game-score {
+  background: var(--lime);
+  color: var(--ink);
+  font-weight: 700;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.game-arena {
+  position: relative;
+  height: 156px;
+  border-radius: 14px;
+  background: #1d1d1b;
+  border: 1.5px dashed rgba(217, 249, 157, 0.32);
+  overflow: hidden;
+  transition: opacity 0.25s ease;
+}
+
+.game-arena.done {
+  display: none;
+}
+
+.data-packet {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  border: 2px solid var(--ink);
+  background: var(--lime);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 0 0 0 rgba(217, 249, 157, 0.5), 4px 4px 0 var(--coral);
+  transition: top 0.28s cubic-bezier(0.22, 1, 0.36, 1), left 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.15s ease, background 0.15s ease;
+  animation: packetPulse 1.8s infinite;
+}
+
+.data-packet:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: #bef264;
+}
+
+.data-packet:active {
+  transform: translate(-50%, -50%) scale(0.92);
+}
+
+@keyframes packetPulse {
+  0% { box-shadow: 0 0 0 0 rgba(217, 249, 157, 0.45), 4px 4px 0 var(--coral); }
+  70% { box-shadow: 0 0 0 10px rgba(217, 249, 157, 0), 4px 4px 0 var(--coral); }
+  100% { box-shadow: 0 0 0 0 rgba(217, 249, 157, 0), 4px 4px 0 var(--coral); }
+}
+
+.packet-burst {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: burstOut 0.55s ease-out forwards;
+}
+
+@keyframes burstOut {
+  from {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0);
+    opacity: 0;
+  }
+}
+
+.game-unlocked {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  padding-block: 0.9rem 0.3rem;
+}
+
+.game-unlocked[hidden] {
+  display: none;
+}
+
+.unlocked-note {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--lime);
+}
+
+.game-reset {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.65);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.game-reset:hover {
+  color: #fff;
+}
+
 /* Footer */
 .site-footer {
   display: flex;

@@ -59,7 +59,7 @@
           </div>
 
           <h1 class="hero-title hero-title-single">
-            Shaik <span class="highlight-word">Parwana</span> Azmi<span class="title-spark" aria-hidden="true">✳</span>
+            Shaik Parwana Azmi<span class="title-spark" aria-hidden="true">✳</span>
           </h1>
 
           <p class="hero-lead">
@@ -167,13 +167,6 @@
                 <span class="stat-label">Certifications</span>
               </div>
             </div>
-          </div>
-
-          <div class="floating-sticker sticker-cobalt" aria-hidden="true">
-            CGPA 7.8 / 10
-          </div>
-          <div class="floating-sticker sticker-coral" aria-hidden="true">
-            ETL · BI · Cloud
           </div>
         </div>
       </div>
@@ -532,29 +525,32 @@
         <h2 class="contact-title">
           Let’s turn raw data into something <span class="lime-text">unforgettable</span>.
         </h2>
-        <p class="contact-sub">
-          Open to Data Engineering, Data Analytics, and BI opportunities. Drop a message and I’ll reply quickly.
-        </p>
 
-        <div class="contact-actions">
-          <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=parwanaazmishaik@gmail.com" target="_blank" rel="noopener noreferrer" class="btn btn-lime">
-            parwanaazmishaik@gmail.com
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
-          </a>
-          <a href="Shaik_Parwana_Azmi_Resume.docx" download="Shaik_Parwana_Azmi_Resume.docx" class="btn btn-outline-light">
-            Download Resume
-          </a>
-        </div>
+        <!-- Mini-game to unlock email -->
+        <div class="email-game" id="email-game">
+          <div class="game-top">
+            <span class="game-label" id="game-status">Catch 3 data packets to unlock my email</span>
+            <span class="game-score" id="game-score">0 / 3</span>
+          </div>
 
-        <div class="contact-footer-links">
-          <a href="tel:+919676875566">+91-9676875566</a>
-          <span>•</span>
-          <a href="https://linkedin.com/in/parwana-azmi-shaik-589462359" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <span>•</span>
-          <a href="https://github.com/ParwanaAzmi" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <div class="game-arena" id="game-arena">
+            <button type="button" class="data-packet" id="data-packet" aria-label="Catch data packet">
+              <span>{ }</span>
+            </button>
+            <div class="game-particles" id="game-particles" aria-hidden="true"></div>
+          </div>
+
+          <div class="game-unlocked" id="game-unlocked" hidden>
+            <p class="unlocked-note">Pipeline complete! Here’s my email:</p>
+            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=parwanaazmishaik@gmail.com" target="_blank" rel="noopener noreferrer" class="btn btn-lime">
+              parwanaazmishaik@gmail.com
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+            <button type="button" class="game-reset" id="game-reset">Play again</button>
+          </div>
         </div>
       </div>
     </section>
