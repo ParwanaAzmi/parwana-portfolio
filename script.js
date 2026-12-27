@@ -264,6 +264,71 @@ if (gameReset && gameArena && gameScore && gameStatus && gameUnlocked && dataPac
 
 // Web3Forms Activity Alerts (once per action per visitor session)
 const WEB3FORMS_KEY = "130d9d38-ca80-468c-af2d-4f07aa8f3c9a";
+let visitorLocationPromise = null;
+
+function getDeviceInfo() {
+  const ua = navigator.userAgent;
+  const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(ua);
+  const type = /iPad/i.test(ua) ? "Tablet" : isMobile ? "Mobile" : "Desktop";
+
+  let os = "Unknown OS";
+  if (/Windows/i.test(ua)) os = "Windows";
+  else if (/Android/i.test(ua)) os = "Android";
+  else if (/iPhone|iPad|iPod/i.test(ua)) os = "iOS";
+  else if (/Mac OS X/i.test(ua)) os = "macOS";
+  else if (/Linux/i.test(ua)) os = "Linux";
+
+  let browser = "Browser";
+  if (/Edg\//i.test(ua)) browser = "Edge";
+  else if (/Chrome\//i.test(ua)) browser = "Chrome";
+  else if (/Firefox\//i.test(ua)) browser = "Firefox";
+  else if (/Safari\//i.test(ua)) browser = "Safari";
+
+  return `${type} (${os} · ${browser})`;
+}
+
+async function getVisitorLocation() {
+  try {
+    const cached = sessionStorage.getItem("pf_visitor_loc");
+    if (cached) return JSON.parse(cached);
+  } catch {}
+
+  let info = { cityState: "Unavailable", location: "Unavailable" };
+
+  try {
+    const res = await fetch("https://ipwho.is/");
+    if (res.ok) {
+      const data = await res.json();
+      if (data && data.success !== false) {
+        const city = data.city || "";
+        const region = data.region || "";
+        const country = data.country || "";
+        const cityState = [city, region].filter(Boolean).join(", ") || "Unavailable";
+        const location = [city, region, country].filter(Boolean).join(", ") || "Unavailable";
+        info = { cityState, location };
+      }
+    }
+  } catch {
+    try {
+      const res2 = await fetch("https://ipapi.co/json/");
+      if (res2.ok) {
+        const data2 = await res2.json();
+        const city = data2.city || "";
+        const region = data2.region || "";
+        const country = data2.country_name || "";
+        const cityState = [city, region].filter(Boolean).join(", ") || "Unavailable";
+        const location = [city, region, country].filter(Boolean).join(", ") || "Unavailable";
+        info = { cityState, location };
+      }
+    } catch {}
+  }
+
+  try {
+    sessionStorage.setItem("pf_visitor_loc", JSON.stringify(info));
+  } catch {}
+
+  return info;
+}
 
 function sendPortfolioAlert(eventKey, subject, actionDetail) {
   try {
@@ -273,30 +338,52 @@ function sendPortfolioAlert(eventKey, subject, actionDetail) {
     if (sessionStorage.getItem(storageKey)) return;
     sessionStorage.setItem(storageKey, "1");
 
-    const device = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)
-      ? "Mobile / Tablet"
-      : "Desktop";
+    const now = new Date();
+    const dateStr = now.toLocaleDateString("en-IN", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric"
+    });
+    const timeStr = now.toLocaleTimeString("en-IN", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true
+    });
+    const device = getDeviceInfo();
+    const referrer = document.referrer || "Direct visit";
+    const pageUrl = window.location.href;
 
-    const payload = {
-      access_key: WEB3FORMS_KEY,
-      subject: `Portfolio Alert: ${subject}`,
-      from_name: "Azmiii Portfolio",
-      Action: actionDetail,
-      Page: window.location.href,
-      Referrer: document.referrer || "Direct visit",
-      Device: device,
-      Time: new Date().toLocaleString()
-    };
+    if (!visitorLocationPromise) {
+      visitorLocationPromise = getVisitorLocation();
+    }
 
-    fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      keepalive: true,
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json"
-      },
-      body: JSON.stringify(payload)
-    }).catch(() => {});
+    visitorLocationPromise
+      .catch(() => ({ cityState: "Unavailable", location: "Unavailable" }))
+      .then((loc) => {
+        const payload = {
+          access_key: WEB3FORMS_KEY,
+          subject: `Portfolio Alert: ${subject}`,
+          from_name: "Azmiii Portfolio",
+          Action: actionDetail,
+          Date: `${dateStr}, ${timeStr}`,
+          "City & State": loc.cityState,
+          Location: loc.location,
+          "Device Type": device,
+          Referrer: referrer,
+          Page: pageUrl
+        };
+
+        return fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          keepalive: true,
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+      })
+      .catch(() => {});
   } catch {
     // Never interrupt visitor experience if an alert fails
   }
