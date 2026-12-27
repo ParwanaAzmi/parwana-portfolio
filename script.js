@@ -241,6 +241,7 @@ if (dataPacket && gameArena && gameScore && gameStatus && gameUnlocked) {
       gameStatus.textContent = "Email unlocked!";
       gameArena.classList.add("done");
       gameUnlocked.hidden = false;
+      sendPortfolioAlert("game_completed", "Someone completed your email mini-game", "Visitor caught all 3 data packets and unlocked your email.");
     } else {
       const remaining = TARGET_CATCHES - catches;
       gameStatus.textContent = `Nice! ${remaining} more to go...`;
@@ -260,6 +261,96 @@ if (gameReset && gameArena && gameScore && gameStatus && gameUnlocked && dataPac
     dataPacket.style.top = "50%";
   });
 }
+
+// Web3Forms Activity Alerts (once per action per visitor session)
+const WEB3FORMS_KEY = "130d9d38-ca80-468c-af2d-4f07aa8f3c9a";
+
+function sendPortfolioAlert(eventKey, subject, actionDetail) {
+  try {
+    if (navigator.webdriver || window.location.protocol === "file:") return;
+
+    const storageKey = `pf_alert_${eventKey}`;
+    if (sessionStorage.getItem(storageKey)) return;
+    sessionStorage.setItem(storageKey, "1");
+
+    const device = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)
+      ? "Mobile / Tablet"
+      : "Desktop";
+
+    const payload = {
+      access_key: WEB3FORMS_KEY,
+      subject: `Portfolio Alert: ${subject}`,
+      from_name: "Azmiii Portfolio",
+      Action: actionDetail,
+      Page: window.location.href,
+      Referrer: document.referrer || "Direct visit",
+      Device: device,
+      Time: new Date().toLocaleString()
+    };
+
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      keepalive: true,
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json"
+      },
+      body: JSON.stringify(payload)
+    }).catch(() => {});
+  } catch {
+    // Never interrupt visitor experience if an alert fails
+  }
+}
+
+// 1. Portfolio opened (once per session)
+setTimeout(() => {
+  sendPortfolioAlert(
+    "portfolio_opened",
+    "Someone opened your portfolio",
+    "A visitor opened your portfolio website."
+  );
+}, 1500);
+
+// 2. Resume download, GitHub, LinkedIn, Email clicks
+document.addEventListener("click", (e) => {
+  const link = e.target.closest("a");
+  if (!link) return;
+
+  const href = link.getAttribute("href") || "";
+
+  if (link.hasAttribute("download") || href.includes("Shaik_Parwana_Azmi_Resume")) {
+    sendPortfolioAlert(
+      "resume_downloaded",
+      "Someone downloaded your resume",
+      "Visitor clicked Download Resume (PDF)."
+    );
+  } else if (href.includes("mail.google.com")) {
+    sendPortfolioAlert(
+      "email_clicked",
+      "Someone clicked your email",
+      "Visitor clicked your email button to compose a message in Gmail."
+    );
+  } else if (href.includes("linkedin.com")) {
+    sendPortfolioAlert(
+      "linkedin_clicked",
+      "Someone clicked your LinkedIn",
+      `Visitor clicked LinkedIn (${href}).`
+    );
+  } else if (href.includes("github.com/ParwanaAzmi/")) {
+    const repoName = href.split("github.com/ParwanaAzmi/")[1] || "project";
+    sendPortfolioAlert(
+      `repo_${repoName}`,
+      `Someone opened ${repoName} on GitHub`,
+      `Visitor clicked project repo: ${href}`
+    );
+  } else if (href.includes("github.com/ParwanaAzmi")) {
+    sendPortfolioAlert(
+      "github_profile_clicked",
+      "Someone clicked your GitHub profile",
+      `Visitor clicked GitHub profile (${href}).`
+    );
+  }
+});
 
 // Scroll Reveal Observer
 const revealEls = document.querySelectorAll(".reveal");
