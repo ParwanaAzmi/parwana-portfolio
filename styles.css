@@ -107,14 +107,18 @@ body {
 .brand-mark {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--ink);
-  color: var(--lime);
-  font-size: 0.85rem;
-  font-weight: 800;
-  letter-spacing: 0.02em;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.brand-elephant svg {
+  width: 28px;
+  height: 28px;
+  display: block;
 }
 
 .accent-dot {
@@ -252,18 +256,24 @@ body {
   margin-inline: 0.04em;
 }
 
-.title-spark {
-  display: inline-block;
-  color: var(--coral);
-  font-size: 0.65em;
+.title-penguin {
+  display: inline-flex;
+  align-items: center;
   vertical-align: middle;
-  margin-left: 0.15em;
-  animation: spinSlow 14s linear infinite;
+  margin-left: 0.28rem;
+  transform: translateY(-4px);
+  animation: penguinBob 2.6s ease-in-out infinite;
 }
 
-@keyframes spinSlow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+.title-penguin svg {
+  width: 1.05em;
+  height: 1.05em;
+  display: block;
+}
+
+@keyframes penguinBob {
+  0%, 100% { transform: translateY(-4px) rotate(-3deg); }
+  50% { transform: translateY(-8px) rotate(3deg); }
 }
 
 .hero-lead {
