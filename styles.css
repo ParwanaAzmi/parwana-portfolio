@@ -356,18 +356,6 @@ body {
   box-shadow: 6px 6px 0 var(--ink);
 }
 
-.btn-ghost-copy {
-  background: transparent;
-  color: var(--ink);
-  border-color: transparent;
-  padding-inline: 0.9rem;
-}
-
-.btn-ghost-copy:hover {
-  background: var(--surface-alt);
-  border-color: var(--border-soft);
-}
-
 .btn-lime {
   background: var(--lime);
   color: var(--ink);

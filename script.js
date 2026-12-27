@@ -187,37 +187,6 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-// Copy email toast
-const toast = document.getElementById("toast");
-let toastTimer;
-
-function showToast(message) {
-  toast.textContent = message;
-  toast.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    toast.classList.remove("show");
-  }, 2400);
-}
-
-document.querySelectorAll("[data-copy-email]").forEach((btn) => {
-  btn.addEventListener("click", async () => {
-    const email = btn.dataset.copyEmail;
-    try {
-      await navigator.clipboard.writeText(email);
-      showToast(`Copied: ${email}`);
-    } catch {
-      const temp = document.createElement("textarea");
-      temp.value = email;
-      document.body.appendChild(temp);
-      temp.select();
-      document.execCommand("copy");
-      document.body.removeChild(temp);
-      showToast(`Copied: ${email}`);
-    }
-  });
-});
-
 // Scroll Reveal Observer
 const revealEls = document.querySelectorAll(".reveal");
 if ("IntersectionObserver" in window) {
