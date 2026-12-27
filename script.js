@@ -1,0 +1,238 @@
+// Project Case Study Data
+const PROJECTS = {
+  "cricket-etl": {
+    category: "Data Engineering",
+    title: "Cricket Data ETL Pipeline",
+    summary:
+      "An automated end-to-end ETL pipeline that ingests cricket match data from an API, transforms and validates records with Python, and persists structured tables in PostgreSQL.",
+    flow: "Cricket REST API  →  Python Cleaning  →  PostgreSQL  (Orchestrated hourly by Apache Airflow in Docker)",
+    highlights: [
+      "Built an automated ETL pipeline that fetches cricket match data from an API, cleans it with Python, and stores it in PostgreSQL.",
+      "Scheduled hourly runs using Apache Airflow, fully containerized with Docker for reproducible local setup.",
+      "Diagnosed and fixed wrongly labelled score data, then reloaded cleanly from saved raw files without calling the API again."
+    ],
+    stack: ["Python", "SQL", "PostgreSQL", "Apache Airflow", "Docker"],
+    repo: "https://github.com/ParwanaAzmi/cricket-etl-pipeline"
+  },
+  "cloud-pipeline": {
+    category: "Data Engineering · Cloud",
+    title: "Cloud Data Pipeline",
+    summary:
+      "A scalable PySpark ETL pipeline designed to clean, validate, and deduplicate raw sales CSV data into analytics-ready Parquet files, paired with AWS and Azure cloud architectures.",
+    flow: "Raw Sales CSV  →  PySpark Validation & Dedup  →  Parquet  →  SQL Analysis  (AWS S3/Glue/Redshift & Azure Blob/Databricks/Synapse)",
+    highlights: [
+      "Built a PySpark ETL pipeline that cleans, validates, and deduplicates raw sales CSV data and writes it as Parquet for SQL analysis.",
+      "Quarantined invalid rows for manual review and derived revenue fields; tested the entire pipeline locally with Docker.",
+      "Ran SQL analysis covering monthly revenue growth, top products, regional performance, and customer segments.",
+      "Designed cloud deployment workflows with architecture diagrams for both AWS (S3, Glue, Redshift) and Azure (Blob, Databricks, Synapse)."
+    ],
+    stack: ["PySpark", "SQL", "Docker", "AWS", "Azure", "Parquet"],
+    repo: "https://github.com/ParwanaAzmi/cloud-data-pipeline"
+  },
+  "sales-dashboard": {
+    category: "Data Analytics",
+    title: "Sales Performance Dashboard",
+    summary:
+      "Interactive retail sales analytics across 50,000+ records combining MySQL querying with a clean Excel KPI dashboard to uncover margin drivers and seasonal demand.",
+    flow: "Retail Dataset (50,000+ rows)  →  SQL (JOINs, GROUP BY, Subqueries)  →  Excel Pivot Dashboard & Slicers",
+    highlights: [
+      "Analyzed a retail sales dataset (50,000+ records) with SQL (JOINs, GROUP BY, subqueries) to measure revenue, profit margins, top products, and regional performance.",
+      "Cleaned the data in Excel and built an interactive dashboard using Pivot Tables, Slicers, XLOOKUP/VLOOKUP, and charts to track KPIs and month-over-month trends.",
+      "Evaluated category margins, discounts, and seasonal sales, recommending discount caps and Q4 inventory planning."
+    ],
+    stack: ["Excel", "SQL", "MySQL", "Pivot Tables", "Slicers", "BI Dashboards"],
+    repo: "https://github.com/ParwanaAzmi/sales-performance-dashboard"
+  },
+  "churn-analysis": {
+    category: "Data Analytics",
+    title: "Customer Churn Analysis",
+    summary:
+      "Statistical investigation of telecom customer churn using MySQL in Docker and Python visualizations to identify high-risk segments and practical retention strategies.",
+    flow: "Telecom Data  →  MySQL Segmentation (Docker)  →  Statistical Testing  →  Python Charts & Retention Report",
+    highlights: [
+      "Segmented telecom customers by tenure, contract type, and monthly charges using MySQL running in Docker.",
+      "Applied statistical tests to pinpoint factors linked to churn, including month-to-month contracts, short tenure, and higher monthly charges.",
+      "Created clear Python visualizations and a concise report recommending actionable ways to retain at-risk customers."
+    ],
+    stack: ["MySQL", "Python", "Statistics", "Docker", "Matplotlib", "Seaborn"],
+    repo: "https://github.com/ParwanaAzmi/customer-churn-analysis"
+  }
+};
+
+// Dynamic year
+const yearEl = document.getElementById("year");
+if (yearEl) {
+  yearEl.textContent = new Date().getFullYear();
+}
+
+// Header scroll styling
+const header = document.getElementById("site-header");
+window.addEventListener(
+  "scroll",
+  () => {
+    if (window.scrollY > 12) {
+      header.classList.add("scrolled");
+    } else {
+      header.classList.remove("scrolled");
+    }
+  },
+  { passive: true }
+);
+
+// Mobile nav toggle
+const mobileToggle = document.getElementById("mobile-toggle");
+const navLinks = document.getElementById("nav-links");
+if (mobileToggle && navLinks) {
+  mobileToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+    mobileToggle.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  navLinks.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      mobileToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+}
+
+// Project Filtering
+const filterButtons = document.querySelectorAll(".filter-pill");
+const projectCards = document.querySelectorAll(".project-card");
+
+filterButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const filter = btn.dataset.filter;
+
+    filterButtons.forEach((b) => {
+      b.classList.remove("active");
+      b.setAttribute("aria-selected", "false");
+    });
+    btn.classList.add("active");
+    btn.setAttribute("aria-selected", "true");
+
+    projectCards.forEach((card) => {
+      const cats = (card.dataset.categories || "").split(" ");
+      if (filter === "all" || cats.includes(filter)) {
+        card.classList.remove("hidden");
+      } else {
+        card.classList.add("hidden");
+      }
+    });
+  });
+});
+
+// Case Study Modal
+const modal = document.getElementById("project-modal");
+const modalCategory = document.getElementById("modal-category");
+const modalTitle = document.getElementById("modal-title");
+const modalBody = document.getElementById("modal-body");
+const modalClose = document.getElementById("modal-close");
+const modalCloseBtn = document.getElementById("modal-close-btn");
+const modalRepoLink = document.getElementById("modal-repo-link");
+
+function openModal(id) {
+  const data = PROJECTS[id];
+  if (!data) return;
+
+  modalCategory.textContent = data.category;
+  modalTitle.textContent = data.title;
+  if (modalRepoLink && data.repo) {
+    modalRepoLink.href = data.repo;
+  }
+
+  const bulletsHtml = data.highlights
+    .map((item) => `<li>${item}</li>`)
+    .join("");
+
+  const stackHtml = data.stack
+    .map((tech) => `<span class="tech-tag">${tech}</span>`)
+    .join("");
+
+  modalBody.innerHTML = `
+    <p>${data.summary}</p>
+    <h4>Pipeline / Workflow</h4>
+    <div class="modal-arch">${data.flow}</div>
+    <h4>Key Contributions &amp; Impact</h4>
+    <ul class="modal-bullets">${bulletsHtml}</ul>
+    <h4>Tech Stack</h4>
+    <div class="tag-row" style="margin-bottom: 0;">${stackHtml}</div>
+  `;
+
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function closeModal() {
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+document.querySelectorAll("[data-open-modal]").forEach((btn) => {
+  btn.addEventListener("click", () => openModal(btn.dataset.openModal));
+});
+
+if (modalClose) modalClose.addEventListener("click", closeModal);
+if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeModal);
+
+modal.addEventListener("click", (e) => {
+  if (e.target === modal) closeModal();
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && modal.classList.contains("open")) {
+    closeModal();
+  }
+});
+
+// Copy email toast
+const toast = document.getElementById("toast");
+let toastTimer;
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2400);
+}
+
+document.querySelectorAll("[data-copy-email]").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    const email = btn.dataset.copyEmail;
+    try {
+      await navigator.clipboard.writeText(email);
+      showToast(`Copied: ${email}`);
+    } catch {
+      const temp = document.createElement("textarea");
+      temp.value = email;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      showToast(`Copied: ${email}`);
+    }
+  });
+});
+
+// Scroll Reveal Observer
+const revealEls = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+  );
+  revealEls.forEach((el) => observer.observe(el));
+} else {
+  revealEls.forEach((el) => el.classList.add("visible"));
+}

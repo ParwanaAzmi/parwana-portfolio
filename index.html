@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shaik Parwana Azmi — Data Engineering &amp; Analytics Portfolio</title>
+  <meta name="description" content="Portfolio of Shaik Parwana Azmi, Computer Science (Data Science) undergraduate specializing in Data Engineering, ETL Pipelines, SQL, Python, PySpark, Airflow, AWS, Azure, and Data Analytics." />
+  <meta property="og:title" content="Shaik Parwana Azmi — Data Engineering &amp; Analytics" />
+  <meta property="og:description" content="Turning raw data into reliable pipelines and clear, actionable insights." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141413'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif' font-weight='800' font-size='26' fill='%23D9F99D'%3EPA%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <!-- Subtle ambient dot grid background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="site-header">
+    <nav class="nav-inner" aria-label="Primary navigation">
+      <a href="#top" class="brand" aria-label="Shaik Parwana Azmi home">
+        <span class="brand-mark">PA</span>
+        <span class="brand-text">Parwana<span class="accent-dot">.</span></span>
+      </a>
+
+      <div class="nav-links" id="nav-links">
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#credentials" class="nav-link">Credentials</a>
+        <a href="#contact" class="nav-link nav-cta">
+          <span>Let’s Talk</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+      </div>
+
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero section-wrap">
+      <div class="hero-grid">
+        <div class="hero-copy reveal">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Open to Data Engineering &amp; Analytics Roles</span>
+          </div>
+
+          <h1 class="hero-title">
+            Shaik <span class="highlight-word">Parwana</span><br />
+            Azmi
+            <span class="title-spark" aria-hidden="true">✳</span>
+          </h1>
+
+          <p class="hero-lead">
+            Final-year <strong>CS (Data Science)</strong> undergraduate turning raw data into
+            <span class="underline-cobalt">reliable pipelines</span> and
+            <span class="underline-coral">clear, actionable insights</span>.
+          </p>
+
+          <p class="hero-meta">
+            <span>Hyderabad, India</span>
+            <span class="meta-sep">•</span>
+            <span>Python · SQL · PySpark · Airflow · AWS &amp; Azure</span>
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              Explore Projects
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="Shaik_Parwana_Azmi_Resume.pdf" download="Shaik_Parwana_Azmi_Resume.pdf" class="btn btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download Resume</span>
+            </a>
+            <button type="button" class="btn btn-ghost-copy" data-copy-email="parwanaazmishaik@gmail.com">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>Copy Email</span>
+            </button>
+          </div>
+
+          <div class="hero-socials">
+            <a href="https://github.com/ParwanaAzmi" target="_blank" rel="noopener noreferrer" class="social-chip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              <span>GitHub</span>
+            </a>
+            <a href="https://linkedin.com/in/parwana-azmi-shaik-589462359" target="_blank" rel="noopener noreferrer" class="social-chip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+            <a href="mailto:parwanaazmishaik@gmail.com" class="social-chip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              <span>Email</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Creative Visual: Interactive Pipeline Flow Card -->
+        <div class="hero-visual reveal reveal-delay">
+          <div class="pipeline-card">
+            <div class="pipeline-card-header">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="mono-label">pipeline_overview.dag</span>
+              <span class="badge-live">ACTIVE</span>
+            </div>
+
+            <div class="pipeline-flow">
+              <div class="flow-node node-ingest">
+                <div class="node-icon" aria-hidden="true">01</div>
+                <div>
+                  <div class="node-title">Ingest Raw Data</div>
+                  <div class="node-sub">REST APIs · Retail CSVs · Telecom Logs</div>
+                </div>
+              </div>
+
+              <div class="flow-connector" aria-hidden="true">
+                <span class="connector-dot"></span>
+              </div>
+
+              <div class="flow-node node-transform">
+                <div class="node-icon" aria-hidden="true">02</div>
+                <div>
+                  <div class="node-title">Clean &amp; Transform</div>
+                  <div class="node-sub">PySpark · Python · Airflow · Docker</div>
+                </div>
+              </div>
+
+              <div class="flow-connector" aria-hidden="true">
+                <span class="connector-dot delay"></span>
+              </div>
+
+              <div class="flow-node node-store">
+                <div class="node-icon" aria-hidden="true">03</div>
+                <div>
+                  <div class="node-title">Store &amp; Model</div>
+                  <div class="node-sub">PostgreSQL · MySQL · Parquet · S3 / Blob</div>
+                </div>
+              </div>
+
+              <div class="flow-connector" aria-hidden="true">
+                <span class="connector-dot delay-2"></span>
+              </div>
+
+              <div class="flow-node node-insight">
+                <div class="node-icon" aria-hidden="true">04</div>
+                <div>
+                  <div class="node-title">Analytics &amp; Dashboards</div>
+                  <div class="node-sub">SQL · Statistics · Excel · Matplotlib</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pipeline-stats">
+              <div class="stat-box">
+                <span class="stat-num">4</span>
+                <span class="stat-label">Data Projects</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num">50K+</span>
+                <span class="stat-label">Records Analyzed</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num">6</span>
+                <span class="stat-label">Certifications</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="floating-sticker sticker-cobalt" aria-hidden="true">
+            CGPA 7.8 / 10
+          </div>
+          <div class="floating-sticker sticker-coral" aria-hidden="true">
+            ETL · BI · Cloud
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bold Marquee Strip -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span>ETL PIPELINES</span><span class="m-star">✦</span>
+        <span>PYSPARK</span><span class="m-star">✦</span>
+        <span>APACHE AIRFLOW</span><span class="m-star">✦</span>
+        <span>POSTGRESQL</span><span class="m-star">✦</span>
+        <span>MYSQL</span><span class="m-star">✦</span>
+        <span>AWS &amp; AZURE</span><span class="m-star">✦</span>
+        <span>DOCKER</span><span class="m-star">✦</span>
+        <span>EXCEL DASHBOARDS</span><span class="m-star">✦</span>
+        <span>PYTHON &amp; PANDAS</span><span class="m-star">✦</span>
+        <span>STATISTICAL ANALYSIS</span><span class="m-star">✦</span>
+        <!-- Duplicate for seamless loop -->
+        <span>ETL PIPELINES</span><span class="m-star">✦</span>
+        <span>PYSPARK</span><span class="m-star">✦</span>
+        <span>APACHE AIRFLOW</span><span class="m-star">✦</span>
+        <span>POSTGRESQL</span><span class="m-star">✦</span>
+        <span>MYSQL</span><span class="m-star">✦</span>
+        <span>AWS &amp; AZURE</span><span class="m-star">✦</span>
+        <span>DOCKER</span><span class="m-star">✦</span>
+        <span>EXCEL DASHBOARDS</span><span class="m-star">✦</span>
+        <span>PYTHON &amp; PANDAS</span><span class="m-star">✦</span>
+        <span>STATISTICAL ANALYSIS</span><span class="m-star">✦</span>
+      </div>
+    </div>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section-wrap section-space">
+      <div class="section-header reveal">
+        <div>
+          <span class="eyebrow">Selected Work</span>
+          <h2 class="section-title">Projects built with<br /><span class="accent-cobalt">real data</span> &amp; intent.</h2>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+          <button class="filter-pill active" data-filter="all" role="tab" aria-selected="true">All (4)</button>
+          <button class="filter-pill" data-filter="engineering" role="tab" aria-selected="false">Data Engineering</button>
+          <button class="filter-pill" data-filter="analytics" role="tab" aria-selected="false">Data Analytics</button>
+          <button class="filter-pill" data-filter="cloud" role="tab" aria-selected="false">Cloud</button>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projects-grid">
+        <!-- Project 01 -->
+        <article class="project-card theme-cobalt reveal" data-categories="engineering" data-project-id="cricket-etl">
+          <div class="project-top">
+            <span class="project-index">01</span>
+            <span class="project-cat">Data Engineering</span>
+          </div>
+          <h3 class="project-title">Cricket Data ETL Pipeline</h3>
+          <p class="project-desc">
+            Automated hourly ETL pipeline extracting live cricket match data from a REST API, cleaning records in Python, and loading them into PostgreSQL using Airflow &amp; Docker.
+          </p>
+          <div class="project-mini-visual">
+            <div class="mini-pill-flow">
+              <span>API</span><i>→</i><span>Python</span><i>→</i><span>PostgreSQL</span>
+            </div>
+            <span class="mini-metric">Hourly Airflow DAG</span>
+          </div>
+          <div class="tag-row">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">PostgreSQL</span>
+            <span class="tech-tag">Apache Airflow</span>
+            <span class="tech-tag">Docker</span>
+            <span class="tech-tag">SQL</span>
+          </div>
+          <button type="button" class="project-cta" data-open-modal="cricket-etl">
+            View Case Study
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </button>
+        </article>
+
+        <!-- Project 02 -->
+        <article class="project-card theme-lime reveal" data-categories="engineering cloud" data-project-id="cloud-pipeline">
+          <div class="project-top">
+            <span class="project-index">02</span>
+            <span class="project-cat">Engineering · Cloud</span>
+          </div>
+          <h3 class="project-title">Cloud Data Pipeline</h3>
+          <p class="project-desc">
+            PySpark ETL workflow that validates, deduplicates, and converts raw sales CSVs into Parquet for SQL analytics—with quarantined bad rows and AWS/Azure deployment architectures.
+          </p>
+          <div class="project-mini-visual">
+            <div class="mini-pill-flow">
+              <span>CSV</span><i>→</i><span>PySpark</span><i>→</i><span>Parquet</span>
+            </div>
+            <span class="mini-metric">AWS &amp; Azure Ready</span>
+          </div>
+          <div class="tag-row">
+            <span class="tech-tag">PySpark</span>
+            <span class="tech-tag">SQL</span>
+            <span class="tech-tag">Docker</span>
+            <span class="tech-tag">AWS</span>
+            <span class="tech-tag">Azure</span>
+          </div>
+          <button type="button" class="project-cta" data-open-modal="cloud-pipeline">
+            View Case Study
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </button>
+        </article>
+
+        <!-- Project 03 -->
+        <article class="project-card theme-coral reveal" data-categories="analytics" data-project-id="sales-dashboard">
+          <div class="project-top">
+            <span class="project-index">03</span>
+            <span class="project-cat">Data Analytics</span>
+          </div>
+          <h3 class="project-title">Sales Performance Dashboard</h3>
+          <p class="project-desc">
+            End-to-end analysis of 50,000+ retail sales records using SQL and an interactive Excel dashboard to track revenue, margins, discount caps, and seasonal Q4 trends.
+          </p>
+          <div class="project-mini-visual">
+            <div class="mini-bars" aria-hidden="true">
+              <span style="height: 45%"></span>
+              <span style="height: 68%"></span>
+              <span style="height: 55%"></span>
+              <span style="height: 88%"></span>
+              <span style="height: 100%"></span>
+            </div>
+            <span class="mini-metric">50,000+ Records</span>
+          </div>
+          <div class="tag-row">
+            <span class="tech-tag">SQL</span>
+            <span class="tech-tag">MySQL</span>
+            <span class="tech-tag">Excel</span>
+            <span class="tech-tag">Pivot Tables</span>
+            <span class="tech-tag">BI</span>
+          </div>
+          <button type="button" class="project-cta" data-open-modal="sales-dashboard">
+            View Case Study
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </button>
+        </article>
+
+        <!-- Project 04 -->
+        <article class="project-card theme-ink reveal" data-categories="analytics" data-project-id="churn-analysis">
+          <div class="project-top">
+            <span class="project-index">04</span>
+            <span class="project-cat">Data Analytics</span>
+          </div>
+          <h3 class="project-title">Customer Churn Analysis</h3>
+          <p class="project-desc">
+            Segmented telecom customers using MySQL in Docker and ran statistical tests to uncover key churn drivers—month-to-month contracts, short tenure, and higher charges.
+          </p>
+          <div class="project-mini-visual">
+            <div class="mini-pill-flow">
+              <span>MySQL</span><i>→</i><span>Stats</span><i>→</i><span>Retention</span>
+            </div>
+            <span class="mini-metric">Hypothesis Testing</span>
+          </div>
+          <div class="tag-row">
+            <span class="tech-tag">MySQL</span>
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Statistics</span>
+            <span class="tech-tag">Docker</span>
+            <span class="tech-tag">Seaborn</span>
+          </div>
+          <button type="button" class="project-cta" data-open-modal="churn-analysis">
+            View Case Study
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills Bento Section -->
+    <section id="skills" class="section-wrap section-space">
+      <div class="section-header reveal">
+        <div>
+          <span class="eyebrow">Technical Toolkit</span>
+          <h2 class="section-title">Built across the<br /><span class="accent-coral">modern data stack</span>.</h2>
+        </div>
+      </div>
+
+      <div class="skills-bento">
+        <div class="skill-card span-2 reveal">
+          <div class="skill-head">
+            <span class="skill-dot dot-cobalt"></span>
+            <h3>Data Engineering &amp; Orchestration</h3>
+          </div>
+          <div class="skill-chips">
+            <span>ETL Pipelines</span>
+            <span>Apache Airflow</span>
+            <span>PySpark</span>
+            <span>Docker</span>
+            <span>AWS Glue</span>
+            <span>Databricks</span>
+            <span>Parquet</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-head">
+            <span class="skill-dot dot-coral"></span>
+            <h3>Languages</h3>
+          </div>
+          <div class="skill-chips">
+            <span>Python</span>
+            <span>SQL</span>
+            <span>HTML</span>
+            <span>CSS</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-head">
+            <span class="skill-dot dot-lime"></span>
+            <h3>Databases</h3>
+          </div>
+          <div class="skill-chips">
+            <span>PostgreSQL</span>
+            <span>MySQL</span>
+          </div>
+        </div>
+
+        <div class="skill-card span-2 reveal">
+          <div class="skill-head">
+            <span class="skill-dot dot-ink"></span>
+            <h3>Cloud Platforms</h3>
+          </div>
+          <div class="skill-chips">
+            <span>AWS (S3, Glue, Redshift)</span>
+            <span>Azure (Blob Storage, Databricks, Synapse)</span>
+            <span>Cloud Architecture Design</span>
+          </div>
+        </div>
+
+        <div class="skill-card span-2 reveal">
+          <div class="skill-head">
+            <span class="skill-dot dot-cobalt"></span>
+            <h3>Analytics, Statistics &amp; Excel</h3>
+          </div>
+          <div class="skill-chips">
+            <span>Pandas</span>
+            <span>NumPy</span>
+            <span>Matplotlib</span>
+            <span>Seaborn</span>
+            <span>EDA</span>
+            <span>Feature Engineering</span>
+            <span>Descriptive Statistics</span>
+            <span>Hypothesis Testing</span>
+            <span>Correlation</span>
+            <span>Pivot Tables</span>
+            <span>XLOOKUP / VLOOKUP</span>
+            <span>SUMIFS / COUNTIFS</span>
+            <span>Interactive Dashboards</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-head">
+            <span class="skill-dot dot-coral"></span>
+            <h3>Tools</h3>
+          </div>
+          <div class="skill-chips">
+            <span>Git</span>
+            <span>GitHub</span>
+            <span>VS Code</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Certifications Section -->
+    <section id="credentials" class="section-wrap section-space">
+      <div class="section-header reveal">
+        <div>
+          <span class="eyebrow">Background</span>
+          <h2 class="section-title">Education &amp;<br />Certifications.</h2>
+        </div>
+      </div>
+
+      <div class="credentials-grid">
+        <!-- Education Feature Card -->
+        <div class="edu-card reveal">
+          <span class="edu-badge">2023 – Present</span>
+          <div class="edu-school">Malla Reddy Engineering College for Women (MRECW)</div>
+          <div class="edu-location">Hyderabad, India</div>
+          <h3 class="edu-degree">B.Tech in Computer Science &amp; Engineering (Data Science)</h3>
+          <div class="edu-score-row">
+            <div>
+              <span class="edu-score-label">Current CGPA</span>
+              <div class="edu-score">7.8 <span>/ 10</span></div>
+            </div>
+            <div class="edu-focus">
+              <span class="edu-score-label">Focus Areas</span>
+              <p>Data Engineering, SQL &amp; Databases, Statistical Analysis, Cloud Workflows</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certifications List -->
+        <div class="cert-card reveal">
+          <div class="cert-head">
+            <h3>Certifications &amp; Simulations</h3>
+            <span class="cert-count">06</span>
+          </div>
+          <ul class="cert-list">
+            <li>
+              <div>
+                <strong>AWS Solutions Architecture Job Simulation</strong>
+                <span>Forage</span>
+              </div>
+              <time>Jul 2025</time>
+            </li>
+            <li>
+              <div>
+                <strong>Tata Group GenAI Powered Data Analytics Job Simulation</strong>
+                <span>Forage</span>
+              </div>
+              <time>Jul 2025</time>
+            </li>
+            <li>
+              <div>
+                <strong>Deloitte Data Analytics Job Simulation</strong>
+                <span>Forage</span>
+              </div>
+              <time>Jun 2025</time>
+            </li>
+            <li>
+              <div>
+                <strong>Programming Essentials in Python</strong>
+                <span>Cisco Networking Academy</span>
+              </div>
+              <time>Cisco</time>
+            </li>
+            <li>
+              <div>
+                <strong>C Advanced</strong>
+                <span>Cisco Networking Academy</span>
+              </div>
+              <time>Cisco</time>
+            </li>
+            <li>
+              <div>
+                <strong>Introduction to Cyber Security; Packet Tracer</strong>
+                <span>Cisco</span>
+              </div>
+              <time>Cisco</time>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-wrap section-space">
+      <div class="contact-panel reveal">
+        <div class="contact-eyebrow">
+          <span class="pulse-dot light" aria-hidden="true"></span>
+          <span>Available for Internships &amp; Entry-Level Roles</span>
+        </div>
+        <h2 class="contact-title">
+          Let’s turn raw data into something <span class="lime-text">unforgettable</span>.
+        </h2>
+        <p class="contact-sub">
+          Open to Data Engineering, Data Analytics, and BI opportunities—remote or based in Hyderabad. Drop a message and I’ll reply quickly.
+        </p>
+
+        <div class="contact-actions">
+          <a href="mailto:parwanaazmishaik@gmail.com" class="btn btn-lime">
+            parwanaazmishaik@gmail.com
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </a>
+          <a href="Shaik_Parwana_Azmi_Resume.pdf" download="Shaik_Parwana_Azmi_Resume.pdf" class="btn btn-outline-light">
+            Download Resume
+          </a>
+          <button type="button" class="btn btn-outline-light" data-copy-email="parwanaazmishaik@gmail.com">
+            Copy Email
+          </button>
+        </div>
+
+        <div class="contact-footer-links">
+          <a href="tel:+919676875566">+91-9676875566</a>
+          <span>•</span>
+          <a href="https://linkedin.com/in/parwana-azmi-shaik-589462359" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <span>•</span>
+          <a href="https://github.com/ParwanaAzmi" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <span>•</span>
+          <span>Hyderabad, India</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-wrap">
+    <p>© <span id="year"></span> Shaik Parwana Azmi. Crafted for the web &amp; hosted on Vercel.</p>
+    <a href="#top" class="back-top">Back to top ↑</a>
+  </footer>
+
+  <!-- Case Study Drawer / Modal -->
+  <div class="modal-backdrop" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <span class="modal-eyebrow" id="modal-category">Category</span>
+          <h3 class="modal-title" id="modal-title">Project Title</h3>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close case study">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-foot">
+        <a id="modal-repo-link" href="https://github.com/ParwanaAzmi" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          Explore on GitHub
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+        <button type="button" class="btn btn-secondary" id="modal-close-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">Email copied to clipboard!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
