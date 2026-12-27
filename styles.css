@@ -644,7 +644,11 @@ body {
   font-weight: 700;
   font-size: 0.98rem;
   letter-spacing: 0.06em;
-  animation: marquee 28s linear infinite;
+  animation: marquee 58s linear infinite;
+}
+
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
 }
 
 .m-star {
